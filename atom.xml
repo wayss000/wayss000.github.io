@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>拾水木的博客</title>
+  
+  
+  <link href="http://blog.wayss000.cn/atom.xml" rel="self"/>
+  
+  <link href="http://blog.wayss000.cn/"/>
+  <updated>2026-12-30T13:01:38.003Z</updated>
+  <id>http://blog.wayss000.cn/</id>
+  
+  <author>
+    <name>大冬瓜头</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>如何成为一个基础扎实的资深工程师？——第一性原理拆解</title>
+    <link href="http://blog.wayss000.cn/2026/12/30/%E6%96%B9%E6%B3%95%E8%AE%BA/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E4%B8%80%E4%B8%AA%E5%9F%BA%E7%A1%80%E6%89%8E%E5%AE%9E%E7%9A%84%E8%B5%84%E6%B7%B1%E5%B7%A5%E7%A8%8B%E5%B8%88/"/>
+    <id>http://blog.wayss000.cn/2026/12/30/%E6%96%B9%E6%B3%95%E8%AE%BA/%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E4%B8%80%E4%B8%AA%E5%9F%BA%E7%A1%80%E6%89%8E%E5%AE%9E%E7%9A%84%E8%B5%84%E6%B7%B1%E5%B7%A5%E7%A8%8B%E5%B8%88/</id>
+    <published>2026-12-30T20:57:00.000Z</published>
+    <updated>2026-12-30T13:01:38.003Z</updated>
+    
+    <content type="html"><![CDATA[<p>一想到「如何成为一个基础扎实的资深工程师」，脑子里很容易冒出一张清单。计算机基础要补，算法题要刷，常用框架的源码要读，最好再找个有点难度的项目练练手。</p><p>但假如这些事都做完了，怎么知道自己真的变强了？</p><p>我想试着从第一性原理出发，把这个问题拆开，看看那些平时觉得理所当然的学习方法，到底在帮我们解决什么问题。</p><span id="more"></span><p>先暂时放下工作年限、职级、薪资、学历，也放下大厂面试、LeetCode、八股文、技术栈、经典书单和各种学习路线图。</p><p>假设今天世界上还没有软件工程师这个职业，但人类已经拥有了计算机，需要有人利用计算机解决现实问题。</p><p><strong>那么，一个人究竟需要具备什么能力，才能持续、可靠、高效地解决越来越复杂的问题？</strong></p><h2 id="一、已经确认、无法绕开的基本事实"><a href="#一、已经确认、无法绕开的基本事实" class="headerlink" title="一、已经确认、无法绕开的基本事实"></a>一、已经确认、无法绕开的基本事实</h2><h3 id="1-软件工程要把人的意图转化为机器的行为"><a href="#1-软件工程要把人的意图转化为机器的行为" class="headerlink" title="1. 软件工程要把人的意图转化为机器的行为"></a>1. 软件工程要把人的意图转化为机器的行为</h3><p>从一个现实问题到一段真正解决了问题的程序，中间要经过好几个环节。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">现实世界的问题</span><br><span class="line">      ↓</span><br><span class="line">人的需求与意图</span><br><span class="line">      ↓</span><br><span class="line">对问题的抽象与建模</span><br><span class="line">      ↓</span><br><span class="line">计算过程与数据结构</span><br><span class="line">      ↓</span><br><span class="line">机器执行</span><br><span class="line">      ↓</span><br><span class="line">产生实际结果</span><br><span class="line">      ↓</span><br><span class="line">验证是否解决了原始问题</span><br></pre></td></tr></table></figure><p>其中任何一个环节出现错误，最终结果都可能偏离目标。</p><p>比如用户说「刷新后要看到最新数据」。如果用户连续刷新两次，第二次请求先返回，第一次请求后返回，界面上最后显示的是哪一份数据？</p><p>两次请求都成功了，代码也按照写好的逻辑执行了，用户却可能看到旧数据。</p><p>因此，工程师至少需要能理解问题、抽象问题、表达解决方案、理解执行过程，并验证执行结果。写代码只是其中一个环节。</p><p>即使未来 AI 承担了绝大多数编码工作，这些环节依然存在，人与工具之间的分工会发生变化。</p><h3 id="2-所有软件最终都运行在有限的物理资源上"><a href="#2-所有软件最终都运行在有限的物理资源上" class="headerlink" title="2. 所有软件最终都运行在有限的物理资源上"></a>2. 所有软件最终都运行在有限的物理资源上</h3><p>无论是一个 Flutter 应用、一个网站，还是一个分布式系统，都绕不开下面这些事实。</p><table><thead><tr><th>基本事实</th><th>由此产生的工程问题</th></tr></thead><tbody><tr><td>CPU 的计算能力有限</td><td>算法效率、调度、并行计算</td></tr><tr><td>内存容量有限</td><td>内存管理、对象生命周期、缓存</td></tr><tr><td>数据传输需要时间</td><td>网络延迟、异步、批处理</td></tr><tr><td>持久化存储存在成本</td><td>数据组织、索引、读写优化</td></tr><tr><td>不同操作可能交错执行</td><td>并发、同步、竞态条件</td></tr><tr><td>硬件和软件都可能故障</td><td>容错、恢复、冗余</td></tr><tr><td>数据可能被非预期访问</td><td>权限、隔离、安全</td></tr><tr><td>资源具有经济成本</td><td>性能与成本之间的权衡</td></tr></tbody></table><p>为什么要学习数据结构、操作系统、计算机网络、数据库？</p><p>因为它们分别研究了软件运行过程中一些无法回避的问题。<strong>即使今天所有的框架都消失了，这些问题依然存在。</strong> 这也是基础知识具有长期价值的根本原因。</p><h3 id="3-当系统复杂度增加时，人的认知能力会成为约束"><a href="#3-当系统复杂度增加时，人的认知能力会成为约束" class="headerlink" title="3. 当系统复杂度增加时，人的认知能力会成为约束"></a>3. 当系统复杂度增加时，人的认知能力会成为约束</h3><p>读一个几十行的函数，我们往往能在脑子里把执行过程过一遍。但很难同时记住一个大型系统中所有模块的状态、依赖关系和执行过程。</p><p>就拿前面那个刷新功能来说。如果改一下列表的刷新逻辑，得先弄清楚登录、缓存、分页、后台同步分别在什么时候修改这份数据，动手之前就已经很费劲了。</p><p>于是我们会想，能不能把修改数据的入口收拢起来？能不能约定好每个模块负责什么？能不能把容易出错的几种执行顺序写成自动化测试？</p><p>抽象、模块化、封装、接口与契约、分层、自动化测试、文档和架构设计，都在帮助我们回答同一个问题。</p><p><strong>如何让认知能力有限的人，仍然能够正确地构建和演进复杂系统？</strong></p><p>因此，衡量架构水平的一个重要标准，是它能否让系统更容易被理解、验证和修改。</p><h3 id="4-软件运行的环境始终存在不确定性"><a href="#4-软件运行的环境始终存在不确定性" class="headerlink" title="4. 软件运行的环境始终存在不确定性"></a>4. 软件运行的环境始终存在不确定性</h3><p>用户可能进行意料之外的操作，网络可能突然中断，服务可能超时，数据可能不完整。时间再拉长一点，需求会变，依赖会升级，熟悉某段代码的同事可能离职，自己当初的理解也可能有错。</p><p>一个能在理想条件下运行的程序，距离一个可靠的工程系统还有多远？</p><p>可以试着问几个问题。</p><ul><li>哪些边界条件会让程序出错？</li><li>出错后，能从日志和监控中还原当时发生的事情吗？</li><li>故障会影响多少用户？怎样恢复？</li><li>修复后，怎样验证同类问题不会轻易重现？</li><li>需求发生变化时，现有系统能否安全地演进？</li></ul><p>这些问题背后，就是边界分析、故障诊断、可观测性设计、测试与验证、风险控制和系统演进能力。</p><h3 id="5-任何工程方案都存在代价"><a href="#5-任何工程方案都存在代价" class="headerlink" title="5. 任何工程方案都存在代价"></a>5. 任何工程方案都存在代价</h3><table><thead><tr><th>希望获得的收益</th><th>可能付出的代价</th></tr></thead><tbody><tr><td>更快的访问速度</td><td>更多内存、更复杂的缓存管理</td></tr><tr><td>更高的系统可用性</td><td>更多资源、更复杂的故障处理</td></tr><tr><td>更强的通用性</td><td>更高的理解和维护成本</td></tr><tr><td>更快的交付速度</td><td>更少的验证时间、潜在的技术债</td></tr><tr><td>更彻底的模块隔离</td><td>更多接口和协调成本</td></tr><tr><td>更强的数据一致性保障</td><td>某些场景下更高的延迟或更低的可用性</td></tr></tbody></table><p>工程问题通常有多个可行解，最终选择取决于目标、资源、风险和约束。</p><p>因此，资深工程师必须具备一项很重要的能力。<strong>在信息不完整、资源有限、目标相互冲突的情况下，做出合理的技术决策，并对结果负责。</strong></p><h3 id="6-知道一个结论，不等于能够独立解决问题"><a href="#6-知道一个结论，不等于能够独立解决问题" class="headerlink" title="6. 知道一个结论，不等于能够独立解决问题"></a>6. 知道一个结论，不等于能够独立解决问题</h3><p>看懂别人写的代码、自己写出代码、解释代码为什么能工作、预测它在其他条件下的行为、定位异常，以及判断是否应该采用这种实现，是几件可以分开验证的事。</p><p>一个人完全可能记住大量技术知识，却无法独立定位一个陌生的线上故障。</p><p>所以，知识储备与工程能力需要分别验证。</p><h2 id="二、习惯性接受，却没有验证过的假设"><a href="#二、习惯性接受，却没有验证过的假设" class="headerlink" title="二、习惯性接受，却没有验证过的假设"></a>二、习惯性接受，却没有验证过的假设</h2><table><thead><tr><th>常见假设</th><th>容易忽略的地方</th><th>更值得验证的问题</th></tr></thead><tbody><tr><td>工作十年自然会成为资深工程师</td><td>重复相同经验未必产生新能力</td><td>每年能独立解决的问题是否变得更复杂？</td></tr><tr><td>学完计算机四大基础就算基础扎实</td><td>学完不代表能够运用</td><td>能否利用这些知识解释真实现象？</td></tr><tr><td>刷完大量算法题就能提升工程能力</td><td>算法只是工程能力的一部分</td><td>能否识别实际问题中的计算瓶颈？</td></tr><tr><td>掌握更多框架就代表技术更强</td><td>工具数量很难反映理解深度</td><td>换一个陌生框架后还能否快速解决问题？</td></tr><tr><td>阅读源码一定能提高技术水平</td><td>漫无目的地读，容易只记住调用流程</td><td>阅读源码解决了什么具体疑问？</td></tr><tr><td>大型项目才能培养高级能力</td><td>小系统也可以包含复杂问题</td><td>是否真正承担了设计、验证和维护责任？</td></tr><tr><td>能写复杂代码就代表技术水平高</td><td>复杂性本身也可能是负担</td><td>能否用更简单的方式满足相同约束？</td></tr><tr><td>资深工程师应该什么都懂</td><td>知识范围持续扩大，个人时间有限</td><td>能否快速理解并解决未知问题？</td></tr><tr><td>应该先打牢所有基础，再做项目</td><td>缺少应用场景时很难验证理解</td><td>能否通过实际问题反过来补足基础？</td></tr><tr><td>有了 AI 就不需要深入学习底层</td><td>AI 给出的答案也需要判断与验证</td><td>能否识别一个看似合理但实际错误的答案？</td></tr></tbody></table><p>这些方法本身都可能有价值。真正未经验证的假设，是完成这些活动就必然带来能力增长。</p><p>如果把学习过程写下来，可能是这样的。</p><blockquote><p>看书 → 看视频 → 刷题 → 做笔记 → 学习更多知识</p></blockquote><p>其中缺少了一个关键环节。<strong>如何证明自己的能力真的发生了变化？</strong></p><h2 id="三、真正想实现的目标是什么？"><a href="#三、真正想实现的目标是什么？" class="headerlink" title="三、真正想实现的目标是什么？"></a>三、真正想实现的目标是什么？</h2><h3 id="3-1-什么叫基础扎实？"><a href="#3-1-什么叫基础扎实？" class="headerlink" title="3.1 什么叫基础扎实？"></a>3.1 什么叫基础扎实？</h3><p>我会这样定义它。</p><blockquote><p>面对一个陌生的技术现象，能够从已知的基本机制出发，解释它、预测它、验证它，并在条件变化时重新推导结论。</p></blockquote><p>比如，同样遇到应用卡顿的问题，可以往下追问好几层。</p><table><thead><tr><th>层次</th><th>思考方式</th></tr></thead><tbody><tr><td>第一层</td><td>搜索应用卡顿的解决方案</td></tr><tr><td>第二层</td><td>知道可以减少不必要的界面更新</td></tr><tr><td>第三层</td><td>理解界面构建、布局、绘制和渲染过程</td></tr><tr><td>第四层</td><td>理解线程调度、事件循环、CPU、GPU 和内存之间的关系</td></tr><tr><td>第五层</td><td>通过性能数据定位瓶颈，预测优化效果，并通过实验验证</td></tr><tr><td>第六层</td><td>在设计阶段识别性能风险，建立监控与回归验证机制</td></tr></tbody></table><p>这里真正重要的是，知识之间形成了因果关系。面对一个从来没见过的问题，即使记不住现成答案，也有能力逐步推导出来。</p><p><strong>基础扎实的核心，是拥有准确、可迁移、可验证的心智模型。</strong></p><h3 id="3-2-什么叫资深工程师？"><a href="#3-2-什么叫资深工程师？" class="headerlink" title="3.2 什么叫资深工程师？"></a>3.2 什么叫资深工程师？</h3><p>从工程能力的角度，我会这样定义。</p><blockquote><p>能够独立承担一个具有一定复杂性和不确定性的问题，从明确目标、设计方案、组织实施，到验证结果和长期维护，并帮助其他人更可靠地完成工作。</p></blockquote><p>可以从六个维度衡量。</p><table><thead><tr><th>能力维度</th><th>可观察的表现</th></tr></thead><tbody><tr><td>问题定义</td><td>能发现需求中的歧义、遗漏和错误前提</td></tr><tr><td>原理理解</td><td>能解释系统为什么呈现某种行为</td></tr><tr><td>工程实现</td><td>能交付正确、可靠、可维护的软件</td></tr><tr><td>问题诊断</td><td>能通过证据逐步定位陌生故障</td></tr><tr><td>技术决策</td><td>能比较方案、识别代价、控制风险</td></tr><tr><td>团队影响</td><td>能通过设计、文档、评审和工具提升团队能力</td></tr></tbody></table><h3 id="3-3-最终目标"><a href="#3-3-最终目标" class="headerlink" title="3.3 最终目标"></a>3.3 最终目标</h3><p>把这两个定义合在一起，我想，追求「基础扎实」和「资深」，很大程度上是在追求几种自由。</p><ul><li><strong>技术选择的自由</strong>。一个框架过时了，积累下来的核心能力依然有用。</li><li><strong>面对未知的自由</strong>。遇到陌生问题时，知道从哪里开始。</li><li><strong>独立判断的自由</strong>。能判断专家、同事和 AI 给出的方案是否合理。</li><li><strong>解决复杂问题的自由</strong>。能独立完成从问题到结果的全过程。</li><li><strong>持续成长的自由</strong>。即使没人提供学习路线，也能发现并弥补自己的能力缺口。</li></ul><p>至于职级和职业机会，还会受到组织、岗位和市场的影响。</p><h2 id="四、现实中的资源与约束"><a href="#四、现实中的资源与约束" class="headerlink" title="四、现实中的资源与约束"></a>四、现实中的资源与约束</h2><h3 id="4-1-可以利用的资源"><a href="#4-1-可以利用的资源" class="headerlink" title="4.1 可以利用的资源"></a>4.1 可以利用的资源</h3><table><thead><tr><th>资源</th><th>可以创造的价值</th></tr></thead><tbody><tr><td>已有开发经验</td><td>提供大量可以重新理解的真实案例</td></tr><tr><td>日常工作</td><td>提供真实需求、故障和工程约束</td></tr><tr><td>个人项目</td><td>提供自主决策和实验的空间</td></tr><tr><td>计算机</td><td>可以低成本地重复进行大量实验</td></tr><tr><td>开源项目</td><td>观察成熟系统如何处理复杂问题</td></tr><tr><td>AI 工具</td><td>辅助解释、设计实验、审查方案和提出反例</td></tr><tr><td>已经遇到过的 Bug</td><td>暴露自身理解与真实系统之间的偏差</td></tr><tr><td>同事和技术社区</td><td>提供外部反馈和不同的解决思路</td></tr></tbody></table><p>其中，我认为最容易被低估的资源，是自己已经写过的代码和遇到过的问题。</p><p>同一段代码，在不同理解深度下，可以成为完全不同的学习材料。</p><h3 id="4-2-无法忽略的约束"><a href="#4-2-无法忽略的约束" class="headerlink" title="4.2 无法忽略的约束"></a>4.2 无法忽略的约束</h3><p>对在职工程师来说，学习时间需要和工作、生活协调。工作中未必有机会接触大规模系统，技术生态又在持续变化。人会遗忘长期不使用的知识，也很难同时深入所有技术方向。</p><p>拿每周能投入 8 小时举个例子。</p><table><thead><tr><th>时间</th><th>理论可投入时间</th></tr></thead><tbody><tr><td>1 个月</td><td>约 35 小时</td></tr><tr><td>3 个月</td><td>约 104 小时</td></tr><tr><td>6 个月</td><td>约 208 小时</td></tr><tr><td>1 年</td><td>约 416 小时</td></tr><tr><td>3 年</td><td>约 1,248 小时</td></tr></tbody></table><p>实际有效时间还要扣除计划中断和状态波动。如果大量时间花在重复学习相似框架、看完却没有机会验证的资料和很少使用的知识上，机会成本就很高。</p><p>由此可以得到一个学习资源分配原则。</p><p><strong>优先学习能够解释更多现象、解决更多问题、跨越更多技术栈，并且可以通过实践验证的知识。</strong></p><h2 id="五、从基本事实重新推导成长路径"><a href="#五、从基本事实重新推导成长路径" class="headerlink" title="五、从基本事实重新推导成长路径"></a>五、从基本事实重新推导成长路径</h2><h3 id="5-1-如果要让一台计算机解决问题，需要理解什么？"><a href="#5-1-如果要让一台计算机解决问题，需要理解什么？" class="headerlink" title="5.1 如果要让一台计算机解决问题，需要理解什么？"></a>5.1 如果要让一台计算机解决问题，需要理解什么？</h3><p>暂时不用现成的课程体系，只从软件必须完成的事情出发，看看会遇到哪些问题。</p><table><thead><tr><th>必须回答的问题</th><th>由此引出的知识</th></tr></thead><tbody><tr><td>如何描述问题？</td><td>抽象、逻辑、数学、数据建模</td></tr><tr><td>如何表示信息？</td><td>二进制、编码、数据类型、数据结构</td></tr><tr><td>如何处理信息？</td><td>算法、复杂度、计算过程</td></tr><tr><td>程序如何运行？</td><td>CPU、内存、编译、运行时、操作系统</td></tr><tr><td>多个任务如何同时进行？</td><td>线程、异步、并发、同步、调度</td></tr><tr><td>不同计算机如何协作？</td><td>网络、协议、通信、分布式系统</td></tr><tr><td>如何长期保存信息？</td><td>文件系统、数据库、索引、事务</td></tr><tr><td>如何保证结果正确？</td><td>类型、契约、测试、验证</td></tr><tr><td>如何应对异常与故障？</td><td>日志、监控、诊断、恢复、安全</td></tr><tr><td>如何让系统长期演进？</td><td>模块化、架构、重构、兼容性</td></tr><tr><td>如何让多人共同完成系统？</td><td>沟通、文档、评审、协作、决策</td></tr></tbody></table><p>绕了一圈，又回到了计算机科学与软件工程的主要知识领域。这一次，我们知道了每个领域存在的原因。</p><h3 id="5-2-建立五层能力结构"><a href="#5-2-建立五层能力结构" class="headerlink" title="5.2 建立五层能力结构"></a>5.2 建立五层能力结构</h3><p>这些知识和能力大致可以分成五层。</p><table><thead><tr><th>层次</th><th>主要内容</th></tr></thead><tbody><tr><td>第五层 · 工程判断与技术影响力</td><td>需求、决策、风险、成本、协作、技术规划</td></tr><tr><td>第四层 · 复杂系统设计</td><td>架构、可靠性、扩展性、安全、系统演进</td></tr><tr><td>第三层 · 软件工程能力</td><td>编程、调试、测试、重构、性能、可观测性</td></tr><tr><td>第二层 · 计算机运行机制</td><td>操作系统、网络、数据库、编译、运行时</td></tr><tr><td>第一层 · 计算与抽象</td><td>逻辑、数据表示、数据结构、算法、复杂度</td></tr></tbody></table><p>这五层表达的是能力之间的依赖关系。实际学习时，可以从任意一个真实问题出发，在各层之间往返。</p><p>比如一个看起来很简单的图片列表加载缓慢问题，就可能涉及全部五层能力。</p><table><thead><tr><th>层次</th><th>可以研究的问题</th></tr></thead><tbody><tr><td>第一层</td><td>图片缓存使用什么数据结构？查找复杂度是多少？</td></tr><tr><td>第二层</td><td>图片如何下载、解码、分配内存和释放？</td></tr><tr><td>第三层</td><td>如何测量加载时间、内存占用和界面流畅度？</td></tr><tr><td>第四层</td><td>如何设计缓存、预加载、并发限制和失败恢复？</td></tr><tr><td>第五层</td><td>优化到什么程度值得？可以多消耗多少流量和内存？</td></tr></tbody></table><p>一个问题就能把原来孤立的知识连接起来。这正是打牢基础的机会。</p><h2 id="六、重新设计学习方法"><a href="#六、重新设计学习方法" class="headerlink" title="六、重新设计学习方法"></a>六、重新设计学习方法</h2><h3 id="6-1-以问题为单位组织学习"><a href="#6-1-以问题为单位组织学习" class="headerlink" title="6.1 以问题为单位组织学习"></a>6.1 以问题为单位组织学习</h3><p>如果目标是获得独立解决问题的能力，学习过程本身就应该不断训练这种能力。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">遇到真实问题</span><br><span class="line">      ↓</span><br><span class="line">独立分析与预测</span><br><span class="line">      ↓</span><br><span class="line">暴露知识缺口</span><br><span class="line">      ↓</span><br><span class="line">学习相关基础原理</span><br><span class="line">      ↓</span><br><span class="line">建立可解释的模型</span><br><span class="line">      ↓</span><br><span class="line">编写最小实验验证</span><br><span class="line">      ↓</span><br><span class="line">回到真实工程中应用</span><br><span class="line">      ↓</span><br><span class="line">测量结果、复盘偏差</span><br><span class="line">      ↓</span><br><span class="line">在其他场景中迁移</span><br></pre></td></tr></table></figure><p>其中最重要的两个动作是：</p><ol><li><strong>在知道答案之前，先做出自己的预测。</strong></li><li><strong>在认为自己理解之后，亲自验证。</strong></li></ol><p>预测与实际结果之间的偏差，可以直接暴露理解中的问题。</p><h3 id="6-2-举例，怎样才算真正学懂了异步编程？"><a href="#6-2-举例，怎样才算真正学懂了异步编程？" class="headerlink" title="6.2 举例，怎样才算真正学懂了异步编程？"></a>6.2 举例，怎样才算真正学懂了异步编程？</h3><p>假设已经会用 <code>async/await</code>，可以试着走一遍下面这个过程。</p><p><strong>第一步，提出问题。</strong></p><ul><li>异步为什么能避免某些等待操作阻塞界面？</li><li>异步是否意味着创建了新线程？</li><li>执行到 <code>await</code> 暂停时，当前函数的状态保存在哪里？</li><li>等待网络请求时，CPU 在做什么？</li><li>为什么用了异步函数，界面仍然可能卡顿？</li><li>多个异步任务一定能够同时执行吗？</li></ul><p><strong>第二步，不查资料，尝试回答。</strong></p><p>把自己的理解画出来。即使答案错了也没关系，记得保留原始预测。</p><p><strong>第三步，找到知识缺口。</strong></p><p>哪些地方画不下去了？是想不清楚函数暂停后，调用栈发生了什么变化？还是说不清楚网络请求完成后，谁来通知程序继续执行？</p><p>顺着这些问题去学调用栈、堆内存、线程调度、事件循环、操作系统 I&#x2F;O、状态机和语言运行时。</p><p><strong>第四步，编写实验。</strong></p><p>在自己熟悉的语言和运行环境中，分别测试以下情况。</p><ul><li>同步执行耗时计算。</li><li>异步等待定时器。</li><li>在异步函数中执行耗时计算。</li><li>将耗时计算放入独立工作线程或 Isolate。</li><li>并发执行多个网络请求。</li><li>限制并发数量后再次执行。</li></ul><p>每次运行前，先预测执行顺序、耗时和界面响应情况。</p><p>比如让界面上的计时器每隔 100 毫秒更新一次。先在异步函数中等待一秒，再把等待换成同一线程上持续约一秒的同步计算。两次操作都要花一秒左右，计时器的表现会一样吗？</p><p><strong>第五步，回到工程问题。</strong></p><p>尝试解决一个真实的界面卡顿或任务调度问题，记录优化前后的数据，和最初的预测对照。</p><p><strong>第六步，跨语言迁移。</strong></p><ul><li>Dart 的异步机制与 JavaScript 有哪些相似之处？</li><li>Kotlin 协程解决了哪些相同的问题？</li><li>Go 如何调度大量并发任务？</li><li>哪些属于通用计算原理，哪些属于语言自身的实现？</li></ul><p>能回答这些问题，就更容易把这次学到的知识带到其他技术环境中去。</p><h3 id="6-3-为每项知识建立掌握标准"><a href="#6-3-为每项知识建立掌握标准" class="headerlink" title="6.3 为每项知识建立掌握标准"></a>6.3 为每项知识建立掌握标准</h3><table><thead><tr><th>等级</th><th>掌握程度</th><th>验证方式</th></tr></thead><tbody><tr><td>L1</td><td>知道</td><td>能说出它是什么</td></tr><tr><td>L2</td><td>使用</td><td>能独立完成基本功能</td></tr><tr><td>L3</td><td>解释</td><td>能说明为什么有效</td></tr><tr><td>L4</td><td>预测</td><td>条件改变时，能预测结果</td></tr><tr><td>L5</td><td>诊断</td><td>出现异常时，能通过证据定位原因</td></tr><tr><td>L6</td><td>设计</td><td>能根据约束选择、组合或调整方案</td></tr></tbody></table><p>这套分级可以用来自我评估。核心技术领域可以把 L5～L6 作为长期目标，重要的通用基础尽量达到 L4～L5，低频的外围工具掌握到 L1～L2 可能已经足够。</p><p>具体深度取决于实际工作。时间有限，也得知道什么时候可以先停下来。</p><h2 id="七、在-AI-时代，应该如何训练自己？"><a href="#七、在-AI-时代，应该如何训练自己？" class="headerlink" title="七、在 AI 时代，应该如何训练自己？"></a>七、在 AI 时代，应该如何训练自己？</h2><p>AI 可以显著降低获取答案和完成部分实现工作的成本。但如果把分析、推导、实现、验证全部交给 AI，就很难知道自己究竟获得了哪些能力。</p><p>可以根据当前目的调整 AI 的使用方式。</p><table><thead><tr><th>场景</th><th>使用方式</th></tr></thead><tbody><tr><td>学习基础原理</td><td>先独立解释，再让 AI 检查错误</td></tr><tr><td>遇到 Bug</td><td>先列出自己的假设，再让 AI 提出其他可能</td></tr><tr><td>编写实验</td><td>自己预测结果，让 AI 协助补充实验条件</td></tr><tr><td>学习源码</td><td>带着具体疑问，让 AI 辅助定位相关实现</td></tr><tr><td>技术选型</td><td>先提出自己的方案，让 AI 尝试反驳</td></tr><tr><td>架构设计</td><td>让 AI 模拟评审者，寻找风险与遗漏</td></tr><tr><td>工作交付</td><td>利用 AI 提高实现效率，保留关键决策和验证责任</td></tr><tr><td>检查掌握程度</td><td>让 AI 给出陌生变体，独立完成分析</td></tr></tbody></table><p>尤其值得保留三个独立完成的环节。<strong>第一次问题分析、对结果的预测、最终正确性的判断。</strong></p><p>回到开头的刷新问题。假如已经想到了「只接受最后一次发起的请求」，可以让 AI 帮忙找反例。如果第二次请求失败了，第一次却成功了，界面应该显示什么？如果服务端返回的数据带有版本号，请求发起的先后顺序和数据的新旧程度又该以哪个为准？</p><p>这些问题最终还得回到「用户希望看到什么」上来。</p><h2 id="八、如何判断自己真的在变强？"><a href="#八、如何判断自己真的在变强？" class="headerlink" title="八、如何判断自己真的在变强？"></a>八、如何判断自己真的在变强？</h2><p>读了几本书、记了多少笔记、写了多少行代码、学了多长时间，都可以用来记录投入。衡量成长，还需要观察另一组变化。</p><table><thead><tr><th>维度</th><th>可以观察的变化</th></tr></thead><tbody><tr><td>理解深度</td><td>能够解释的系统行为越来越多</td></tr><tr><td>独立性</td><td>面对陌生问题时，能自主制定调查计划</td></tr><tr><td>预测能力</td><td>实验结果与事前预测更加一致</td></tr><tr><td>诊断能力</td><td>同类问题的定位时间缩短，盲目尝试减少</td></tr><tr><td>迁移能力</td><td>能把一个技术栈中的经验应用到其他环境</td></tr><tr><td>设计能力</td><td>新需求引发的无关修改和回归问题减少</td></tr><tr><td>决策能力</td><td>能提前识别方案的风险与适用边界</td></tr><tr><td>影响力</td><td>自己的文档、工具和设计能帮助别人解决问题</td></tr></tbody></table><p>每个月复盘时，可以问自己几个问题。</p><ul><li>这个月，我理解了什么以前无法解释的现象？</li><li>我推翻了哪些曾经深信不疑的错误认知？</li><li>我独立定位了什么陌生问题？</li><li>我通过实验验证了什么原理？</li><li>我做出了什么有明确依据的技术决策？</li><li>我创造了什么能被别人复用的成果？</li><li><strong>如果换一种语言或框架，这个月的收获还剩下多少？</strong></li></ul><p>最后一个问题尤其值得长期保留。</p><h2 id="最后，我认为最值得改变的一件事"><a href="#最后，我认为最值得改变的一件事" class="headerlink" title="最后，我认为最值得改变的一件事"></a>最后，我认为最值得改变的一件事</h2><p>把平时思考的核心问题，从</p><blockquote><p>我还需要学习哪些技术，才能成为资深工程师？</p></blockquote><p>换成</p><blockquote><p>我现在有哪些无法独立解释、预测、解决和判断的工程问题？阻碍我的基础能力究竟是什么？</p></blockquote><p>前一个问题很容易产生一张永远学不完的知识清单。后一个问题会让我们持续发现真正限制自己能力的因素。</p><p><strong>基础扎实，意味着能够从原理出发，推导出自己没有背过的答案。工程资深，意味着能够在现实约束下，运用这些原理做出可靠的决策，并对最终结果负责。</strong></p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;一想到「如何成为一个基础扎实的资深工程师」，脑子里很容易冒出一张清单。计算机基础要补，算法题要刷，常用框架的源码要读，最好再找个有点难度的项目练练手。&lt;/p&gt;
+&lt;p&gt;但假如这些事都做完了，怎么知道自己真的变强了？&lt;/p&gt;
+&lt;p&gt;我想试着从第一性原理出发，把这个问题拆开，看看那些平时觉得理所当然的学习方法，到底在帮我们解决什么问题。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="方法论" scheme="http://blog.wayss000.cn/categories/%E6%96%B9%E6%B3%95%E8%AE%BA/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>AI Dictionary更好用的翻译词典</title>
+    <link href="http://blog.wayss000.cn/2026/11/19/AI/AI%20Dictionary%E6%9B%B4%E5%A5%BD%E7%94%A8%E7%9A%84%E7%BF%BB%E8%AF%91%E8%AF%8D%E5%85%B8/"/>
+    <id>http://blog.wayss000.cn/2026/11/19/AI/AI%20Dictionary%E6%9B%B4%E5%A5%BD%E7%94%A8%E7%9A%84%E7%BF%BB%E8%AF%91%E8%AF%8D%E5%85%B8/</id>
+    <published>2026-11-19T10:59:00.000Z</published>
+    <updated>2026-12-30T13:01:38.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>经常使用Mac词典的你有没有发现，有些时候Mac的词典查的字含义不是自己想要的，有些时候Mac的词典查不出一些新的变种单词。这时候你发现大语言模型本来就可以做翻译。</p><span id="more"></span><h2 id="用大语言模型查词"><a href="#用大语言模型查词" class="headerlink" title="用大语言模型查词"></a>用大语言模型查词</h2><p>基于这个发现，我做了一款词典翻译功能。</p><p>比如下面的Transformer，用Mac原生的词典翻译，它只有变压器一个解释，但用大语言模型给它翻译的时候，它有一定概率也只会翻译成变压器。但是如果我们在后面加上一个LLM，那它的翻译就是Transformer模型了，如下图。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191122317.png" alt="image-20261119112254246"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191124714.png" alt="image-20261119112424646"></p><h2 id="配置翻译模型"><a href="#配置翻译模型" class="headerlink" title="配置翻译模型"></a>配置翻译模型</h2><p>由于是基于大语言模型的翻译，因此在使用之前你必须先配置大模型。你可以自定义配置，使用官方的或使用中转站的模型，也可以使用ChatGPT登录。</p><p>我的建议是选择最便宜的、速度最快的模型即可，同时可以用它作为Mac原生词典的一个补充。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191128873.png" alt="image-20261119112850813"></p><h2 id="开源代码与产品介绍"><a href="#开源代码与产品介绍" class="headerlink" title="开源代码与产品介绍"></a>开源代码与产品介绍</h2><p>代码我也开源了，并且为它做了一个产品介绍页。</p><p>开源代码：<a href="https://github.com/wayss000/ai_dictionary">https://github.com/wayss000/ai_dictionary</a></p><p>介绍页：<a href="https://blog.wayss000.com/ai_dictionary/">https://blog.wayss000.com/ai_dictionary/</a></p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;经常使用Mac词典的你有没有发现，有些时候Mac的词典查的字含义不是自己想要的，有些时候Mac的词典查不出一些新的变种单词。这时候你发现大语言模型本来就可以做翻译。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="AI" scheme="http://blog.wayss000.cn/categories/AI/"/>
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/categories/AI/%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/tags/%E5%B7%A5%E5%85%B7/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>TimeFloat，一款Mac时间插件</title>
+    <link href="http://blog.wayss000.cn/2026/11/19/AI/TimeFloat%EF%BC%8C%E4%B8%80%E6%AC%BEMac%E6%97%B6%E9%97%B4%E6%8F%92%E4%BB%B6/"/>
+    <id>http://blog.wayss000.cn/2026/11/19/AI/TimeFloat%EF%BC%8C%E4%B8%80%E6%AC%BEMac%E6%97%B6%E9%97%B4%E6%8F%92%E4%BB%B6/</id>
+    <published>2026-11-19T10:39:00.000Z</published>
+    <updated>2026-12-30T13:01:38.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>当你有多个显示器，想用其中一个显示器快速查看时间的时候，你会发现Mac的时间太小了。因此你需要一个大一点的，悬浮在桌面能够随意调整位置和大小的一个时间工具。</p><span id="more"></span><p>于是我用Vibe Coding开发了这么一款小工具，名叫「TimeFloat」。它的体积非常小，不到300Kb。</p><p>我给它做了一个下载页，方便查看：<a href="https://blog.wayss000.com/mac_time_float/">https://blog.wayss000.com/mac_time_float/</a></p><p>代码我也开源了，如果你也有想法，欢迎贡献PR：<a href="https://github.com/wayss000/mac_time_float">https://github.com/wayss000/mac_time_float</a></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191103536.png" alt="image-20261119110336457"></p><p>下面附两张在使用中的一个截图。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191057875.png" alt="image-20261119105722813"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/202611191052303.png" alt="image-20261119105232138"></p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;当你有多个显示器，想用其中一个显示器快速查看时间的时候，你会发现Mac的时间太小了。因此你需要一个大一点的，悬浮在桌面能够随意调整位置和大小的一个时间工具。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="AI" scheme="http://blog.wayss000.cn/categories/AI/"/>
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/categories/AI/%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/tags/%E5%B7%A5%E5%85%B7/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>写代码可以提速，学习还得慢慢悟</title>
+    <link href="http://blog.wayss000.cn/2026/10/27/weibo/mjyyoteznzk3/"/>
+    <id>http://blog.wayss000.cn/2026/10/27/weibo/mjyyoteznzk3/</id>
+    <published>2026-10-27T20:22:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>干活、写代码的话，可以用各种工具提速、提效。但是我发现学习的话，不能使用AI工具找个答案，只能自己慢慢悟，我自己推测可能和大脑神经突触的生长速度有关系。因为“长脑子”时脑子长得没有那么快。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;干活、写代码的话，可以用各种工具提速、提效。但是我发现学习的话，不能使用AI工具找个答案，只能自己慢慢悟，我自己推测可能和大脑神经突触的生长速度有关系。因为“长脑子”时脑子长得没有那么快。&lt;/p&gt;
+</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>从人生的终点倒排时间</title>
+    <link href="http://blog.wayss000.cn/2026/10/23/weibo/mjyymjy4ode2/"/>
+    <id>http://blog.wayss000.cn/2026/10/23/weibo/mjyymjy4ode2/</id>
+    <published>2026-10-23T11:01:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>关于“正排期”和“倒排期”我有了新的理解。我觉得人生中所有的事，都应该“倒排期”，有一个明确的DDL，当然，允许你提前完成，也允许你延后完成。为什么？因为一个人的人生是有一个明确DDL，那就是死亡。你不可能因为事情没做完，而“多活几年”；只是，你可以因为做事效率高，而多做很多事。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;关于“正排期”和“倒排期”我有了新的理解。我觉得人生中所有的事，都应该“倒排期”，有一个明确的DDL，当然，允许你提前完成，也允许你延后完成。为什么？因为一个人的人生是有一个明确DDL，那就是死亡。你不可能因为事情没做完，而“多活几年”；只是，你可以因为做事效率高，而多做很</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>成为一个自己可以信赖的人</title>
+    <link href="http://blog.wayss000.cn/2026/10/18/%E6%96%B9%E6%B3%95%E8%AE%BA/%E6%88%90%E4%B8%BA%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E5%8F%AF%E4%BB%A5%E4%BF%A1%E8%B5%96%E7%9A%84%E4%BA%BA/"/>
+    <id>http://blog.wayss000.cn/2026/10/18/%E6%96%B9%E6%B3%95%E8%AE%BA/%E6%88%90%E4%B8%BA%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E5%8F%AF%E4%BB%A5%E4%BF%A1%E8%B5%96%E7%9A%84%E4%BA%BA/</id>
+    <published>2026-10-18T11:40:00.000Z</published>
+    <updated>2026-12-30T13:01:38.003Z</updated>
+    
+    <content type="html"><![CDATA[<p>这两天和 ChatGPT 聊了聊自己为什么总是拖延。从一件小事聊起，为什么明明每次运动完都觉得挺舒服，到了下一次，还是想明天再去？</p><p>聊到最后，我把值得自己重新审视的做事原则和心法整理成了下面这 42 条，留着以后时不时翻一翻。</p><span id="more"></span><h2 id="一、关于行动与拖延"><a href="#一、关于行动与拖延" class="headerlink" title="一、关于行动与拖延"></a>一、关于行动与拖延</h2><ol><li><strong>允许自己不完美地开始，也允许自己不完美地结束。</strong></li><li>可以先动起来，边做边调整状态。</li><li>有大块时间就多做，有零碎时间就少做。</li><li>今天只走了 5 分钟，这 5 分钟也算数。</li><li>别默认明天的我就比今天更有时间、更有精力。</li><li>每当我说「明天再做」时，留意一下自己是不是刚好松了口气。</li><li>提前想好什么时候、做什么。比如下午四点闹钟响了，就起身去客厅。</li></ol><h2 id="二、关于完美主义与取舍"><a href="#二、关于完美主义与取舍" class="headerlink" title="二、关于完美主义与取舍"></a>二、关于完美主义与取舍</h2><ol start="8"><li>允许有些事做到及格，有些做到优秀，只有极少数值得追求极致。</li><li><strong>理想目标可以很高，行动门槛必须足够低。</strong></li><li>根据事情的价值，提前给自己定一个投入上限。</li><li>想再打磨两个小时的时候，问问自己，这两个小时原本打算拿来做什么？</li><li>做了选择，就接受有些地方没能做到最优。</li><li>一篇已经发出来的 75 分的博客，可能比一篇一直在构思中的 95 分的博客更有价值。</li></ol><h2 id="三、关于专注与停止"><a href="#三、关于专注与停止" class="headerlink" title="三、关于专注与停止"></a>三、关于专注与停止</h2><ol start="14"><li><strong>真正的自主，是既能全情投入，也能从容停下。</strong></li><li>开始之前，先想好今天做到哪儿就可以收工。</li><li>允许有些事情暂时没做完，有些问题暂时没有答案。</li><li>停下来之前，记下目前的进度，尤其是回来后的第一步。</li><li>既然已经出门快走了，就允许电脑上的问题先搁着。</li><li>事情没做完，心里有点不舒服，可以带着这点不舒服去做下一件事。</li><li>给自己认定的重要事情留出时间。当下最感兴趣的事，很容易把这些时间都用掉。</li></ol><h2 id="四、关于坚持与自我信任"><a href="#四、关于坚持与自我信任" class="headerlink" title="四、关于坚持与自我信任"></a>四、关于坚持与自我信任</h2><ol start="21"><li><strong>像重视对别人的承诺一样，重视对自己的承诺。</strong></li><li><strong>少许诺，多兑现，逐渐成为一个自己可以信赖的人。</strong></li><li>比起偶尔心血来潮猛练一次，我更希望自己能经常出去走走。</li><li>今天没去，前几次走过的路也不会清零。</li><li>偶尔失约了，给自己重新约个具体时间。</li><li>能够反复重新开始，也是一种坚持。</li><li>提前把运动鞋放在门口。能顺手做的事，就少给自己几次犹豫的机会。</li></ol><h2 id="五、关于自我评价与社会比较"><a href="#五、关于自我评价与社会比较" class="headerlink" title="五、关于自我评价与社会比较"></a>五、关于自我评价与社会比较</h2><ol start="28"><li>一件事做得不好，说明这件事还有改进的地方。评价到这里就可以了。</li><li>一篇文章的质量、一次面试的结果、一份工作的薪资，都只能说明我的一部分情况。</li><li>允许别人看到一个还在学习、还不太熟练的我。</li><li><strong>别人的成功不会自动构成我的损失。</strong></li><li>觉得自己吃亏了，先想想我具体损失了什么。有没有可能，只是因为看到了别人获益？</li><li>衡量自己有没有进步，多看看离自己的长期目标还有多远。</li><li>觉得别人确实很厉害的时候，也可以承认自己有些事做得挺好。</li></ol><h2 id="六、关于金钱、成长与人生选择"><a href="#六、关于金钱、成长与人生选择" class="headerlink" title="六、关于金钱、成长与人生选择"></a>六、关于金钱、成长与人生选择</h2><ol start="35"><li>允许自己花时间做一些暂时赚不到钱、但确实感兴趣的事。</li><li>算人生的 ROI，健康、快乐、认知、自由、体验和亲密关系也算收益。</li><li>有些事得做上很久，才看得出它的价值。</li><li>眼前有一笔确定的收益时，也想想为了拿到它，我会放弃哪些长远的机会。</li><li>回头评价过去的决定，先回忆一下当时的我掌握了哪些信息。</li><li>可以承认当初选错了。想清楚下次怎么选，就放过当时的自己。</li><li>想让以后的日子过得更好，也记得感受今天过得挺好的地方。</li><li>不必等到钱赚够了，才允许自己过得从容一点。</li></ol>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;这两天和 ChatGPT 聊了聊自己为什么总是拖延。从一件小事聊起，为什么明明每次运动完都觉得挺舒服，到了下一次，还是想明天再去？&lt;/p&gt;
+&lt;p&gt;聊到最后，我把值得自己重新审视的做事原则和心法整理成了下面这 42 条，留着以后时不时翻一翻。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="方法论" scheme="http://blog.wayss000.cn/categories/%E6%96%B9%E6%B3%95%E8%AE%BA/"/>
+    
+    
+  </entry>
+  
+  <entry>
+    <title>注意力与代码细节的取舍思考</title>
+    <link href="http://blog.wayss000.cn/2026/10/13/weibo/mjywnzk4otm5/"/>
+    <id>http://blog.wayss000.cn/2026/10/13/weibo/mjywnzk4otm5/</id>
+    <published>2026-10-13T15:18:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>当把核心注意力放到逻辑上时，自然就无法关注到代码细节了。记：看到Cursor把默认首页换成和Codex一样、Work Buddy也是这样时的一个思考。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;当把核心注意力放到逻辑上时，自然就无法关注到代码细节了。记：看到Cursor把默认首页换成和Codex一样、Work</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>养了五年的发财树没能坚持下来</title>
+    <link href="http://blog.wayss000.cn/2026/10/07/weibo/mju5ody1mtew/"/>
+    <id>http://blog.wayss000.cn/2026/10/07/weibo/mju5ody1mtew/</id>
+    <published>2026-10-07T21:09:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>还是挺遗憾的，这个发财树已经养了 5 年多的时间了吧。这是和我媳妇还刚认识的时候，她送我的。经历过两次搬家；经历过好几轮的给它换盆、换土，也经历过两次抢救（今年 1 月，以及国庆前），但最终还是没有坚持下来，挺遗憾的。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mju5ody1mtew-1.jpg" alt="笔记图片1"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mju5ody1mtew-2.jpg" alt="笔记图片2"></p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;还是挺遗憾的，这个发财树已经养了 5 年多的时间了吧。这是和我媳妇还刚认识的时候，她送我的。经历过两次搬家；经历过好几轮的给它换盆、换土，也经历过两次抢救（今年 1 月，以及国庆前），但最终还是没有坚持下来，挺遗憾的。&lt;/p&gt;
+&lt;p&gt;&lt;img</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI Native Coder：如何设置可信任的Agent？</title>
+    <link href="http://blog.wayss000.cn/2026/09/30/AI/AI%20Native%20Coder%EF%BC%9A%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AE%E5%8F%AF%E4%BF%A1%E4%BB%BB%E7%9A%84Agent%EF%BC%9F/"/>
+    <id>http://blog.wayss000.cn/2026/09/30/AI/AI%20Native%20Coder%EF%BC%9A%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AE%E5%8F%AF%E4%BF%A1%E4%BB%BB%E7%9A%84Agent%EF%BC%9F/</id>
+    <published>2026-09-30T00:00:00.000Z</published>
+    <updated>2026-12-30T13:01:38.000Z</updated>
+    
+    <content type="html"><![CDATA[<h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>AI 写代码很快，但我怎么知道它写的代码是对的？如果AI每次改完都要人工跑一遍，那多开几个 Agent，只会多增加人的工作量。<br>如何配置让Agent的代码更可信呢？</p><span id="more"></span><h3 id="一、让-Agent-有验证的能力"><a href="#一、让-Agent-有验证的能力" class="headerlink" title="一、让 Agent 有验证的能力"></a>一、让 Agent 有验证的能力</h3><p>让 Agent 自己启动应用，按用户的操作走一遍，再用日志、截图或测试结果说明改动有没有生效。把功能入口和操作步骤记在 Feature Map 里，它下次就知道去哪里验证。最后让它写清楚哪些通过了、哪些失败了、哪些没跑。</p><p>排查线上问题也是一样。我之前用 ego browser 让 AI 打开 Grafana、查线上日志。后来公司运维团队出了 Skill 和工具，Agent 可以通过运维工具直接查容器云、Grafana、API Six 等系统里的信息。</p><h3 id="二、用高质量的-Skill，让-Agent-像工程师一样工作"><a href="#二、用高质量的-Skill，让-Agent-像工程师一样工作" class="headerlink" title="二、用高质量的 Skill，让 Agent 像工程师一样工作"></a>二、用高质量的 Skill，让 Agent 像工程师一样工作</h3><p>把自己的编码风格、排查步骤和验收习惯写成 Skill。比如发现 Agent 经常没把调用链看完就下结论，就把自己平时怎么查的步骤写进去。Lauren Tan 的开源 Cursor 插件 pstack 就是个例子。 <a href="https://github.com/cursor/plugins/blob/main/pstack/README.md">pstack 官方仓库</a></p><p>Skill 写完怎么知道够不够好？<br>挑几个常见任务和以前做错的案例，先定通过标准，再让 Agent 实际跑一遍，看它的操作和结果。<br>这就是 Eval。可以让一个模型执行，另一个模型按标准看证据。需求变了就更新用例，改完 Skill 把新旧用例都跑一遍。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">- wayss-coding-skill</span><br><span class="line">-  java-style-guide.md</span><br><span class="line">-  python-style-guide.md</span><br><span class="line">-  go-style-guide.md</span><br><span class="line"></span><br></pre></td></tr></table></figure><h3 id="三、把架构改得对-Agent-更友好"><a href="#三、把架构改得对-Agent-更友好" class="headerlink" title="三、把架构改得对 Agent 更友好"></a>三、把架构改得对 Agent 更友好</h3><p>把同一个功能的代码放在一起，模块边界定清楚，Agent 改一个功能就不用到处找代码。<br>像「不能跨模块直接引用内部实现」这种每次 review 都要提醒的事，可以写成 lint 规则，让 CI 直接拦住。</p><ul><li>codebase</li><li>feature map</li><li>static analysis</li><li>rules &#x2F; bugbot</li><li>style guide</li></ul><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">codebase</span><br><span class="line">  xx1 : 代码作用</span><br><span class="line">  xx2 : 仓库作用</span><br></pre></td></tr></table></figure>]]></content>
+    
+    
+    <summary type="html">&lt;h2 id=&quot;背景&quot;&gt;&lt;a href=&quot;#背景&quot; class=&quot;headerlink&quot; title=&quot;背景&quot;&gt;&lt;/a&gt;背景&lt;/h2&gt;&lt;p&gt;AI 写代码很快，但我怎么知道它写的代码是对的？如果AI每次改完都要人工跑一遍，那多开几个 Agent，只会多增加人的工作量。&lt;br&gt;如何配置让Agent的代码更可信呢？&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="AI" scheme="http://blog.wayss000.cn/categories/AI/"/>
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/categories/AI/%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="工具" scheme="http://blog.wayss000.cn/tags/%E5%B7%A5%E5%85%B7/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>依赖AI反而拖慢了我的理财进度</title>
+    <link href="http://blog.wayss000.cn/2026/09/22/weibo/mju3odgwmjcx/"/>
+    <id>http://blog.wayss000.cn/2026/09/22/weibo/mju3odgwmjcx/</id>
+    <published>2026-09-22T23:50:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>感觉最近大半年在理财等方面进度策略缓慢，主要是想依赖 AI ，但是 AI 给的方案往往太泛了，不能使用，同时时间也浪费了。所以一事无成。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;感觉最近大半年在理财等方面进度策略缓慢，主要是想依赖 AI ，但是 AI</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>不用待办清单后，我做完了更多事</title>
+    <link href="http://blog.wayss000.cn/2026/08/26/weibo/mjuznzawntqx/"/>
+    <id>http://blog.wayss000.cn/2026/08/26/weibo/mjuznzawntqx/</id>
+    <published>2026-08-26T19:29:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>最近发现不实用ToDo List清单软件后执行效率反而更高了。不知道是不是因为记录到清单上就会计划之后去做，但是明天有明天要忙的，因此就一直拖延。最近不用清单，脑子里想到之后，就会立马去做，成就成，不成就不深究了。发现反而完成的事更多了。暂时的体感，不知道未来会不会变。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;最近发现不实用ToDo</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>遇到问题先自己想方案</title>
+    <link href="http://blog.wayss000.cn/2026/08/26/weibo/mjuznjq1otu1/"/>
+    <id>http://blog.wayss000.cn/2026/08/26/weibo/mjuznjq1otu1/</id>
+    <published>2026-08-26T12:45:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>最近这段时间，遇到问题，我想优先自己搞方案。之前总想着找 AI。可能是经过这一年多，我让 AI 优先设计的方案，都不让我满意。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;最近这段时间，遇到问题，我想优先自己搞方案。之前总想着找 AI。可能是经过这一年多，我让 AI</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>收入和劳动能帮到多少人有关吗</title>
+    <link href="http://blog.wayss000.cn/2026/08/13/weibo/mjuxnjy4njg4/"/>
+    <id>http://blog.wayss000.cn/2026/08/13/weibo/mjuxnjy4njg4/</id>
+    <published>2026-08-13T16:12:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>刚看到一个消息，西安某工会驿站死了一名外卖单王。发现的时候身体都硬了。想起了于东来：要快乐的生活。在思考，为什么有些企业家，看起来一点都不忙，但是收入很高；有些人，忙忙碌碌一生， 但是却挣不了几个钱。我想到的答案是，“看你的劳动，能够帮忙多少人”。胖东来超市创建好后，每天能够服务上万人；微信、QQ每天上亿的日活；抖音、快手也是每天上亿的日活，因为他们能够帮忙那么多人，不管是娱乐还是生活。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;刚看到一个消息，西安某工会驿站死了一名外卖单王。发现的时候身体都硬了。想起了于东来：要快乐的生活。在思考，为什么有些企业家，看起来一点都不忙，但是收入很高；有些人，忙忙碌碌一生，</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>YouTube三天广告收入顶B站一个月</title>
+    <link href="http://blog.wayss000.cn/2026/08/05/weibo/mjuwmjkwmtiw/"/>
+    <id>http://blog.wayss000.cn/2026/08/05/weibo/mjuwmjkwmtiw/</id>
+    <published>2026-08-05T10:36:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>群友分享他在 YouTube 上 3 天的广告收入，就顶上 B 站一个月的了。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;群友分享他在 YouTube 上 3 天的广告收入，就顶上 B</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>渴望成功愿付非凡代价</title>
+    <link href="http://blog.wayss000.cn/2026/08/02/weibo/mjq5nzg3ote1/"/>
+    <id>http://blog.wayss000.cn/2026/08/02/weibo/mjq5nzg3ote1/</id>
+    <published>2026-08-02T20:41:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>极度渴望成功，愿付非凡代价。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjq5nzg3ote1-1.jpg" alt="笔记图片1"></p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;极度渴望成功，愿付非凡代价。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjq5nzg3ote1-1.jpg&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>饭桌上有人聊代码，有人聊协作</title>
+    <link href="http://blog.wayss000.cn/2026/07/22/weibo/mjq4mdm2nzk0/"/>
+    <id>http://blog.wayss000.cn/2026/07/22/weibo/mjq4mdm2nzk0/</id>
+    <published>2026-07-22T19:01:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>刚才吃饭，我坐下之后。右边来了两个看起来工作没多久的男生，估计 3 年内吧，我称他俩为小朋友。又过会，我左边来了两个看着年龄就比我大的，工作挺久的男生，我称他俩为老登。那两个小朋友一个给一个说，今天又解决了一个 Request 请求里面 ID 类型转换不对的问题；另一个给这个说，干活不能被打太满。传授他的职场哲学。而那两个老登，一开口，一个就对另一个说，今天和某一个团队合作上怎么着，然后分析某件事，老板怎么看。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;刚才吃饭，我坐下之后。右边来了两个看起来工作没多久的男生，估计 3 年内吧，我称他俩为小朋友。又过会，我左边来了两个看着年龄就比我大的，工作挺久的男生，我称他俩为老登。那两个小朋友一个给一个说，今天又解决了一个 Request 请求里面 ID</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>有了AI，工程师还需要学Git吗</title>
+    <link href="http://blog.wayss000.cn/2026/07/22/weibo/mjq4mde3oty4/"/>
+    <id>http://blog.wayss000.cn/2026/07/22/weibo/mjq4mde3oty4/</id>
+    <published>2026-07-22T16:36:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>基于GitHub一个开源项目做二次开发，想把之前的git log都隐藏并合并为一条 init from github。这活交给Codex干，结果远超我预期。想起来我的第一篇阅读超过10w+技术blog，就是介绍GitHub上的git 同步的技巧。当时也是折腾了挺久才把git的命令搞清楚。而现在AI可以更高效、更超预期的完成这份工作。以后的软件工程师还需要学习Git这种基本工具吗？哈哈哈，好奇再过几年会怎么变化。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjq4mde3oty4-1.png" alt="笔记图片1"></p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;基于GitHub一个开源项目做二次开发，想把之前的git log都隐藏并合并为一条 init from github。这活交给Codex干，结果远超我预期。想起来我的第一篇阅读超过10w+技术blog，就是介绍GitHub上的git</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>从多Pod部署重新认识Temporal</title>
+    <link href="http://blog.wayss000.cn/2026/07/22/weibo/mjq3otk5nji1/"/>
+    <id>http://blog.wayss000.cn/2026/07/22/weibo/mjq3otk5nji1/</id>
+    <published>2026-07-22T14:36:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>在调研AgentRuntime的生产环境多Pod部署，ChatGPT给我推荐了Temporal。恍惚之间想起一年多前，我们组那位微软来的大佬，引入了Temporal来解决我们系统中，图文、视频生产时，资源分配问题。在思考，确实是遇到问题时，会逼着人思考、调研来解决问题。一年前我做图文生产时，主要还是解决生产内容的质量问题，并没有深入全局的思考分布式部署问题。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;在调研AgentRuntime的生产环境多Pod部署，ChatGPT给我推荐了Temporal。恍惚之间想起一年多前，我们组那位微软来的大佬，引入了Temporal来解决我们系统中，图文、视频生产时，资源分配问题。在思考，确实是遇到问题时，会逼着人思考、调研来解决问题。一年</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>花叔的表达与商业化能力值得关注</title>
+    <link href="http://blog.wayss000.cn/2026/06/16/weibo/mjqymjewmtky/"/>
+    <id>http://blog.wayss000.cn/2026/06/16/weibo/mjqymjewmtky/</id>
+    <published>2026-06-16T10:30:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>最近关注到「花叔」，看了他的补光灯App，确实挺简陋的。但是看了他的个人主页，github主页，以及他的B站视频，非常佩服他的表达能力、商业化能力、设计能力。同时，发现他现在主要的卖点貌似是卖课。</p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjqymjewmtky-1.png" alt="笔记图片1"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjqymjewmtky-2.png" alt="笔记图片2"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjqymjewmtky-3.png" alt="笔记图片3"></p><p><img src="https://cdn.jsdelivr.net/gh/wayss000/blog-pic/pic/mjqymjewmtky-4.png" alt="笔记图片4"></p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;最近关注到「花叔」，看了他的补光灯App，确实挺简陋的。但是看了他的个人主页，github主页，以及他的B站视频，非常佩服他的表达能力、商业化能力、设计能力。同时，发现他现在主要的卖点貌似是卖课。&lt;/p&gt;
+&lt;p&gt;&lt;img</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>相机博主用Vibe Coding做对比网站</title>
+    <link href="http://blog.wayss000.cn/2026/06/14/weibo/mjqxodc5njmy/"/>
+    <id>http://blog.wayss000.cn/2026/06/14/weibo/mjqxodc5njmy/</id>
+    <published>2026-06-14T11:26:00.000Z</published>
+    <updated>2026-12-30T13:01:38.001Z</updated>
+    
+    <content type="html"><![CDATA[<p>关注了一个做相机评测的博主，今天看他的视频。他自己开发了一个网站，专门做不同的类型的相机对比。感叹对于有自己业务的人，Vibe Coding作为杠杆提升确实很大。</p>]]></content>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;关注了一个做相机评测的博主，今天看他的视频。他自己开发了一个网站，专门做不同的类型的相机对比。感叹对于有自己业务的人，Vibe</summary>
+        
+      
+    
+    
+    
+    <category term="weibo" scheme="http://blog.wayss000.cn/categories/weibo/"/>
+    
+    
+    <category term="微博" scheme="http://blog.wayss000.cn/tags/%E5%BE%AE%E5%8D%9A/"/>
+    
+  </entry>
+  
+</feed>
